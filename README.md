@@ -1,6 +1,6 @@
 # Mo-Search
 
-> Documentation baseline: Mo-Search 26.0, the current public release.
+> Documentation baseline: Mo-Search 26.1, the current public release.
 
 **Full-text desktop search for Windows — your whole machine, indexed locally,
 ranked in milliseconds.**
@@ -55,10 +55,11 @@ It has been in continuous development since 2005.
 
 Most people arrive at Mo-Search from one of two directions:
 
-- **From filename search** (such as Everything): instant name matching is
-  excellent, but it cannot tell you which of those files actually contains the
-  phrase you remember. Mo-Search indexes the *text*, ranks the results, and
-  shows you the matching lines.
+- **From filename search** (such as Everything): instant name and path matching
+  is excellent, and Everything also supports content searches. Mo-Search is
+  built around a maintained full-text index, relevance-ranked results,
+  per-file match counts, and an integrated viewer that shows the matching
+  lines.
 - **From Windows Search**: Mo-Search lets you decide exactly which drives,
   folders, and file types are indexed, ranks results by relevance rather than
   recency, and keeps the index and the viewer in one window built for
@@ -73,7 +74,7 @@ what this repository does and does not grant.
 
 The Mo-Search installer also includes
 [MoContext](https://github.com/Meauxsoft/mocontext), a local MCP server that
-lets compatible AI clients — Codex, Claude Code, Cursor, Windsurf, VS Code —
+lets compatible AI clients — Codex, Claude Code, Cursor, Devin, VS Code —
 search and read grounded context from the existing Mo-Search index. Your agent
 can answer "where did I handle this before?" across everything you index, not
 just the folder it has open.
@@ -82,16 +83,22 @@ MoContext and Mo-Search currently ship together in one installer and release
 cycle. MoContext has separate GitHub documentation because MCP users search for
 that capability directly; it is not a separate installer.
 
-MoContext is currently included at no additional charge and is planned to
-become a paid add-on as its capabilities grow. Check the product site and
-license shown by the current installer for the applicable terms.
+One Mo-Search license currently covers Mo-Search, MoContext and MoVault. Check
+the product site and license shown by the current installer for the applicable
+terms.
+
+## MoVault is included
+
+The installer also includes MoVault, a private, encrypted vault for people,
+notes, tasks, meetings, computers and accounts, kept on your PC with no cloud,
+sync or account. It is a separate application, and MoContext cannot read it. See
+the [MoVault page](https://www.meauxsoft.com/MoVault.html).
 
 ## Download and requirements
 
 Mo-Search supports Windows 10 and 11. Download the current installer from the
-[official Meauxsoft website](https://www.meauxsoft.com). Mo-Search 26.0 is $50
-for a 365-day license. MoVault is coming soon and is not a download from this
-repository.
+[official Meauxsoft website](https://www.meauxsoft.com). Mo-Search 26.1 is $50
+for a 365-day license, with a 40-day trial first.
 
 Signed installers are also published here under
 [Releases](https://github.com/Meauxsoft/mo-search/releases), each with a

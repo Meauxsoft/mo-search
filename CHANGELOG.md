@@ -1,8 +1,34 @@
 ﻿# Mo-Search release history
 
-Mo-Search has been in continuous development since 2005. This changelog documents released versions through **26.0**; work in progress for a future release is not listed here.
+Mo-Search has been in continuous development since 2005. This changelog documents released versions through **26.1**; work in progress for a future release is not listed here.
 
 Generated from the Meauxsoft release history by `build-changelog.ps1`. Do not edit by hand.
+
+## 26.1 — 2026, Nov 7
+
+_MoVault arrives, better-ranked search, and folder limits for MoContext_
+
+- Setup: Improved installation, with overview and enabling of Mo-Search, MoContext, and MoVault.
+- MoVault: Now installed with Mo-Search. A private, encrypted vault for people, notes, tasks, meetings, computers and accounts, kept on this PC with no cloud, sync or account. Find it in the Start Menu.
+- License: Your Mo-Search license includes MoContext and the new MoVault.
+- Topbar: Drag Mo-Search to the top of a monitor to dock it, and drag it down to undock.
+- Search: Greatly improved ranking, and faster searching on indexes of a million or more files.
+- Search: Much faster searches for words that start with a wildcard (for example, searching for *error went from minutes to about a second on a 2-million-file index).
+- Search: Faster multi-word searches within a folder, and a faster first search on a network share.
+- Search: A new index is now compacted when it is first built, which keeps searches fast.
+- Search: More reliable results, because the search box now breaks words the same way the indexer does.
+- Folders: Folders with an apostrophe in the name are now indexed and searched correctly.
+- Indexing: Faster, most of all on local drives.
+- Indexing: Text files saved with a UTF-8 byte order mark no longer lose their last lines from the index.
+- AutoIndex: No longer restarts itself in a loop after an interrupted install, and no longer hangs or stops indexing when settings change during a reindex.
+- Config: OK now saves your changes or tells you it could not, and it will not save during a reindex. Right-click > Add now adds an Include.
+- Interface: New icons for all three apps, and Mo-Search's window now keeps its size between launches.
+- MoContext: New privacy controls limit which part of your index an AI can search and read. You can limit one AI to a folder while another sees your whole index.
+- MoContext: Searches are much faster on large indexes. Broad searches that could take tens of seconds now usually answer in under a second.
+- MoContext: Searches now default to all words and fall back to any word when no file has them all. Queries break words the way Mo-Search indexes them, and ignored words are reported.
+- MoContext: Is now available even when your search index is being built. Context requests are still serviced, even when your search indexing is unavailable due to building.
+- MoContext and MoVault: Improved UX, theming and layout.
+- Components: MoContext and MoVault move to .NET 10.0.14, and Mo-Search moves to SQLite 3.54.1.
 
 ## 26.0 — 2026, Sep 21
 
@@ -182,33 +208,11 @@ _Search history, query engine tuning, and reliability fixes_
 - SQLite: Updated to 3.52.0.
 - Visual Studio: Build environment updated to 18.4.0.
 
-## 9.50.1 — 2026, Feb 18
-
-_Rebuilt search engine, 30+ new file types, Python AI interface_
-
-- Search: Rebuilt query engine v2 — modular compiler, planner, and execution engine replace the monolithic v1.
-- Search: Smarter SQLite query planning with CROSS JOIN and index hints for faster, more selective queries.
-- Search: Reverse-index filename searches — queries like `*er.h` now use a selective reverse index instead of a full table scan.
-- Search: Extension narrowing from filename patterns (e.g. `*er.h` → `.h` files only), reducing search space automatically.
-- Search: Double-wildcard patterns (`*test*`, `*config*`) correctly bypass the reverse-GLOB optimization.
-- Search: New QueryEngineTester with 72 automated test cases covering both v1 and v2 engines for correctness and regression prevention.
-- Indexer: Changed word partition algorithm to FNV-1a (997-way, replacing 961-way base-31) for better distribution and faster querying on large corpora.
-- Indexer: Increased default .md max indexing size from 1 KB to 8 KB.
-- Indexer: Fixed long-standing issues where some files re-indexed needlessly slow, with incorrect counts and metadata.
-- Indexer: New MosPerf timing infrastructure for profiling indexer and query paths.
-- File types: Native RTF indexer — indexes .rtf files up to 16 MB without iFilter dependency.
-- File types: 7z archive indexer — indexes filenames contained within .7z archives (LZMA SDK).
-- File types: New PDFium integration for native PDF text extraction, replacing old zlib-based extractor (removed zlib dependency).
-- File types: 30+ new extensions indexed by default: .py, .rb, .go, .rs, .swift, .kt, .scala, .lua, .dart, .groovy, .cfg, .yaml, .toml, .env, .tf, .gradle, .cmake, .proto, .graphql, .rst, .gitignore, .ods, .xlsx, .pptx, .epub, .svg, .fsproj, .war, .ear.
-- AI: MoContext HTTP API for AI agents — evidence-pack retrieval, file reading, and activity journaling on http://127.0.0.1:43210 (replaces earlier PowerShell/Python script interface).
-- Installer: Minimum OS is now Windows 10 or later (Windows 7/8 support dropped; removed UCRT shim DLLs).
-- Installer: Updated to Visual Studio 2026 v145 toolset and Windows SDK 10.0.26100.0.
-- UX: Various UI fixes and improvements.
-
 ## Earlier releases
 
 | Version | Date | Release |
 |---|---|---|
+| 9.50.1 | 2026, Feb 18 | Rebuilt search engine, 30+ new file types, Python AI interface |
 | 9.49.24 | 2026, Jan 19 | 44 changes |
 | 9.49.13 | 2025, Dec 31 | 49 changes |
 | 9.49.10 | 2025, Nov 11 | 7 changes |
