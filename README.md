@@ -100,6 +100,16 @@ Mo-Search supports Windows 10 and 11. Download the current installer from the
 [official Meauxsoft website](https://www.meauxsoft.com). Mo-Search 26.1 is $50
 for a 365-day license, with a 40-day trial first.
 
+Or install it with WinGet:
+
+```
+winget install Meauxsoft.MoSearch
+```
+
+WinGet uses the same signed installer. A new version can reach WinGet later
+than the website. To use MoContext after a WinGet install, turn it on in
+Mo-Search's settings.
+
 Signed installers are also published here under
 [Releases](https://github.com/Meauxsoft/mo-search/releases), each with a
 SHA-256 checksum, if you prefer a versioned download or need an earlier
