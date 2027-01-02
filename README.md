@@ -1,6 +1,6 @@
 # Mo-Search
 
-> Documentation baseline: Mo-Search 26.1, the current public release.
+> Documentation baseline: Mo-Search 27.0, the current public release.
 
 **Full-text desktop search for Windows — your whole machine, indexed locally,
 ranked in milliseconds.**
@@ -30,8 +30,9 @@ It has been in continuous development since 2005.
 - Includes an integrated viewer that jumps between hits, so you can judge a
   match without opening every file in another application.
 - Maintains its index in the background, so repeated searches stay fast.
-- Adds practical file tools around search: duplicate finding, folder sizing,
-  favorites, and search history.
+- Plays current video and music files in that viewer.
+- Adds practical file tools around search: duplicate finding, disk usage by
+  folder or file type, favorites, and search history.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/advanced-filters.webp">
@@ -97,7 +98,7 @@ the [MoVault page](https://www.meauxsoft.com/MoVault.html).
 ## Download and requirements
 
 Mo-Search supports Windows 10 and 11. Download the current installer from the
-[official Meauxsoft website](https://www.meauxsoft.com). Mo-Search 26.1 is $50
+[official Meauxsoft website](https://www.meauxsoft.com). Mo-Search 27.0 is $50
 for a 365-day license, with a 40-day trial first.
 
 Or install it with WinGet:

@@ -1,8 +1,36 @@
 ﻿# Mo-Search release history
 
-Mo-Search has been in continuous development since 2005. This changelog documents released versions through **26.1**; work in progress for a future release is not listed here.
+Mo-Search has been in continuous development since 2005. This changelog documents released versions through **27.0**; work in progress for a future release is not listed here.
 
 Generated from the Meauxsoft release history by `build-changelog.ps1`. Do not edit by hand.
+
+## 27.0 — 2027, Jan 2
+
+_Plays today's video and music, a cleaner light and dark look, and faster indexing_
+
+- Setup: The installer is a third smaller (73 MB instead of 108 MB) and follows the light or dark mode of Windows.
+- Interface: A cleaner look throughout, in light and dark mode. Mo-Search starts in the mode Windows uses, menus and scrollbars follow it, and dark mode no longer flashes white.
+- Interface: Every window reopens where you left it, at the same size and on the same monitor. New, smoother icons in the file viewer and above the results.
+- File viewer: Plays .mp4, .m4v, .mov, .mkv, .m4a, .aac and .flac, with position and volume sliders. Videos show their first picture, and music its cover.
+- File viewer: Match case now works, overlapping search words are all highlighted, links work in long files, and Email works with the new Outlook and web mail.
+- Search: Words with a wildcard, such as *word, now find the right files. Before, some were missed and others were listed by mistake.
+- Search: Type video or movie to find video files, and music, song, audio, album or track to find sound files.
+- Search: The Audio, Image and Video domains now hold the file types the viewer can show. If you changed one of these three lists yourself, it is replaced.
+- Disk Usage: New, in place of Folder Size and Find File Types. See what fills a drive or folder, by folder or by file type, list the largest files of a type, and open or delete them from there.
+- Index Path: Adds a folder or a whole drive that is not in the index yet. The folder window is taller and shows the path above the tree, where you can click any part of it.
+- Index paths: A folder you included on purpose now stays in the index, even when its name is on the Noise folder list. After changes in Options > Configure > Paths, OK reindexes everything you changed.
+- Indexing: Faster, most of all for large indexes and network drives. Reindexing a folder starts at once.
+- Indexing: If a network drive drops out, its files now stay in the index instead of being removed.
+- Indexing: Skips more folders nobody searches, such as .git, node_modules and package caches. If you have your own path lists, they are kept; the Defaults button in Options > Configure > Paths replaces them with the new ones.
+- Indexing: OneDrive files that are online only are listed by name when OneDrive is not running, and read later.
+- AutoIndex: Keeps up when thousands of files are copied or folders are renamed, and no longer hangs for minutes. Its new window shows what it is doing and which folders keep it busy.
+- File Tail: Always shows the newest lines, really pauses, and reads Unicode logs.
+- File Analyzer: Shows progress when you add a big folder, and can be cancelled.
+- MoVault: People, Notes, Tasks, Meetings and Computers now save by themselves, with Undo for changes you do not want. Lists and editors have more room.
+- MoContext: Saved-context searches now give the same results for an AI that is limited to one folder.
+- MoContext and MoVault: Daily backups now work with every Windows calendar, including Thai, Arabic and Persian, and try again after a failure.
+- Reliability: Fixes crashes when AutoIndex saw a new file after a cancelled reindex, when Mo-Search closed for an update, and when Open was clicked in an empty file viewer.
+- Components: Mo-Search and MoContext move to SQLite 3.55.0, and MoContext and MoVault to .NET 10.0.16. License notices for the libraries we use are now installed with the product.
 
 ## 26.1 — 2026, Nov 7
 
@@ -185,33 +213,11 @@ _MoContext tools, diagnostics exports, and simple-search polish_
 - MoContext: Support report export bundles health snapshot, dashboard model, and recent transport issue summaries.
 - SQLite: Updated to 3.53 (compile-time options retained in top-level config section).
 
-## 9.50.2 — 2026, Mar 15
-
-_Search history, query engine tuning, and reliability fixes_
-
-- Search: New Search History — stores up to 50 recent searches with full filter criteria; accessible from the clock-icon button in the filter bar. Supports favorites, keyword filter, delete, and re-run.
-- Search: Query engine v2 — double-wildcard filename patterns (for example *config*) now use a temp-table pre-filter to build a small FileID set and avoid broader scans on large corpora.
-- Search: Query engine v2 — word+path+ext queries now more consistently use the faster ext-driven path instead of falling back to broader scans.
-- Search: Improved diagnostics — added planner labels (for example Plan=P4Temp / ExtDriven / PathDriven / FwcDriven), SQL metadata, statement-efficiency metrics, and scan summary details.
-- Search: NOT-word queries (for example -error) now rank correctly; a previous NULL score path could suppress valid results.
-- Search History: 'Last Used' timestamps now use 24-hour format, so sort order and auto-pruning behave correctly around midnight.
-- Search History: Load logic now bounds-checks enum-like stored values, preventing bad filter state from corrupt or hand-edited SearchHistory.dat files.
-- File types: RTF indexer reliability fix — extracted text length is now reported correctly even when content comes from Unicode or hex escape paths.
-- Bug fix: 'Modified After' in search filters now defaults to midnight yesterday instead of 24 hours ago, preventing same-day misses.
-- Bug fix: 'At Path, Launch... > File Analyzer' now opens the correct tool.
-- Bug fix: Duplicate Files tool now applies the higher stdio handle ceiling in Release builds too, preventing failures on very large scans.
-- Bug fix: Multithreading initialization issue resolved during startup.
-- Bug fix: AutoIndexer reliability improvements.
-- Reliability: Expanded automated and integrated test coverage across file-system, indexing, path, PDF, AVL tree, string allocation, and query-engine scenarios.
-- AI: MoContext local HTTP server provides ranked source-code retrieval and activity journaling for AI agents (replaces earlier script-based interface).
-- SQLite: SQLITE_ENABLE_STMT_SCANSTATUS is now available in all builds; runtime collection remains gated by diagnostics, so normal queries do not pay extra overhead.
-- SQLite: Updated to 3.52.0.
-- Visual Studio: Build environment updated to 18.4.0.
-
 ## Earlier releases
 
 | Version | Date | Release |
 |---|---|---|
+| 9.50.2 | 2026, Mar 15 | Search history, query engine tuning, and reliability fixes |
 | 9.50.1 | 2026, Feb 18 | Rebuilt search engine, 30+ new file types, Python AI interface |
 | 9.49.24 | 2026, Jan 19 | 44 changes |
 | 9.49.13 | 2025, Dec 31 | 49 changes |
